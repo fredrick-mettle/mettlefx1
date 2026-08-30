@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #060a13;
+  color: #e2e8f0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* thin scrollbars for panels */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker-scroll 60s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+.card {
+  @apply rounded-xl border border-edge bg-panel;
+}
